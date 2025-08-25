@@ -15,18 +15,31 @@ We designed and implemented a comprehensive policy-based architecture for the de
 graph TD
     A[deserialize] --> B[Policy.deserializeImpl]
     B --> C{Type Dispatch}
+    
     C -->|Struct/Class| D[call onObjectBegin]
     C -->|Associative Array| D
-    C -->|Value Type| E[Parse Value Type]
+    C -->|Static/Dynamic Array| E[call onArrayBegin]
+    C -->|Value Type| F[Parse Value Type]
     
-    D --> F[Loop through fields]
-    F --> G[call onField]
-    G --> H[Recursive call Policy.deserializeImpl]
-    H --> F
+    subgraph ObjectFlow[Object Processing]
+        D --> G[Loop through fields]
+        G --> H[call onField]
+        H --> I[Recursive call<br>Policy.deserializeImpl]
+        I --> G
+        G --> J[call onObjectEnd]
+    end
     
-    F --> I[call onObjectEnd]
-    I --> J[Return Result]
-    E --> J
+    subgraph ArrayFlow[Array Processing]
+        E --> K[Loop through elements]
+        K --> L[call onArrayElement]
+        L --> M[Recursive call<br>Policy.deserializeImpl]
+        M --> K
+        K --> N[call onArrayEnd]
+    end
+
+    J --> O[Return Result]
+    N --> O
+    F --> O
 ```
 
 3.  **Enhanced Safety and Robustness:** We fortified the library against common errors and malicious input by integrating the new policy system.
