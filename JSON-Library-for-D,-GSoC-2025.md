@@ -121,7 +121,7 @@ unittest
 }
 ```
 
-3. Maxium nested depth check:
+3. Maximum nested depth check:
 ```d
 unittest
 {
