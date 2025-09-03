@@ -189,6 +189,6 @@ The next step is to design and implement a symmetrical `SerializationPolicy` API
 This integration is the natural evolution of the policy system, aiming to create a fully bidirectional and customizable serialization framework.
 
 ### Acknowledgements
-I would like to extend my sincere gratitude to the D Language Foundation for providing this incredible opportunity through the Google Summer of Code program. This project has been an invaluable learning experience that allowed me to deepen my understanding of the D language, compile-time metaprogramming, and API design principles.
+I would like to extend my sincere gratitude to the [D Language Foundation](https://github.com/dlang) for providing this incredible opportunity through the Google Summer of Code program. This project has been an invaluable learning experience that allowed me to deepen my understanding of the D language, compile-time metaprogramming, and API design principles.
 
 Special thanks to my mentors [@Adam Wilson](https://github.com/LightBender), [@Steven Schveighoffer](https://github.com/schveiguy) and [@Ben Jones](https://github.com/benjones) for their guidance, code reviews, and patience throughout the development process.
